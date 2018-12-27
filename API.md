@@ -3,8 +3,66 @@
 This wiki page serves to be a reference for the usage of the LibPostal API.
 
 
-## Initialisers (The Setup)  
+## Function Reference
+* [libpostal_setup](#libpostal_setup)
+* [libpostal_setup_datadir](#libpostal_setup_datadir)
+* [libpostal_setup_parser](#libpostal_setup_parser)
+* [libpostal_setup_parser_datadir](#libpostal_setup_parser_datadir)
+* [libpostal_setup_language_classifier](#libpostal_setup_language_classifier)
+* [libpostal_setup_language_classifier_datadir](#libpostal_setup_language_classifier_datadir)
+* [libpostal_teardown](#libpostal_teardown)
+* [libpostal_teardown_parser](#libpostal_teardown_parser)
+* [libpostal_teardown_language_classifier](#libpostal_teardown_language_classifier)
+* [libpostal_place_languages](#libpostal_place_languages)
+* [libpostal_get_default_options](#libpostal_get_default_options)
+* [libpostal_expand_address](#libpostal_expand_address)
+* [libpostal_expand_address_root](#libpostal_expand_address_root)
+* [libpostal_expansion_array_destroy](#libpostal_expansion_array_destroy)
+* [libpostal_get_address_parser_default_options](#libpostal_get_address_parser_default_options)
+* [libpostal_parse_address](#libpostal_parse_address)
+* [libpostal_address_parser_response_destroy](#libpostal_address_parser_response_destroy)
+* [libpostal_get_near_dupe_hash_default_options](#libpostal_get_near_dupe_hash_default_options)
+* [libpostal_near_dupe_hashes](#libpostal_near_dupe_hashes)
+* [libpostal_near_dupe_hashes_languages](#libpostal_near_dupe_hashes_languages)
+* [libpostal_get_default_duplicate_options](#libpostal_get_default_duplicate_options)
+* [libpostal_get_duplicate_options_with_languages](#libpostal_get_duplicate_options_with_languages)
+* [libpostal_is_toponym_duplicate](#libpostal_is_toponym_duplicate)
+* [libpostal_is_name_duplicate](#libpostal_is_name_duplicate)
+* [libpostal_is_street_duplicate](#libpostal_is_street_duplicate)
+* [libpostal_is_house_number_duplicate](#libpostal_is_house_number_duplicate)
+* [libpostal_is_po_box_duplicate](#libpostal_is_po_box_duplicate)
+* [libpostal_is_unit_duplicate](#libpostal_is_unit_duplicate)
+* [libpostal_is_floor_duplicate](#libpostal_is_floor_duplicate)
+* [libpostal_is_postal_code_duplicate](#libpostal_is_postal_code_duplicate)
+* [libpostal_get_default_fuzzy_duplicate_options](#libpostal_get_default_fuzzy_duplicate_options)
+* [libpostal_get_default_fuzzy_duplicate_options_with_languages](#libpostal_get_default_fuzzy_duplicate_options_with_languages)
+* [libpostal_is_name_duplicate_fuzzy](#libpostal_is_name_duplicate_fuzzy)
+* [libpostal_is_street_duplicate_fuzzy](#libpostal_is_street_duplicate_fuzzy)
+* [libpostal_normalize_string](#libpostal_normalize_string)
+* [libpostal_normalize_string_languages](#libpostal_normalize_string_languages)
+* [libpostal_tokenize](#libpostal_tokenize)
+* [libpostal_normalized_tokens](#libpostal_normalized_tokens)
+* [libpostal_normalized_tokens_languages](#libpostal_normalized_tokens_languages)
+* [libpostal_parser_print_features](#libpostal_parser_print_features)
 
+
+## Enum Reference
+* [libpostal_duplicate_status_t](#libpostal_duplicate_status_t)
+
+
+## Struct Reference
+* [libpostal_normalize_options_t](#libpostal_normalize_options_t)
+* [libpostal_address_parser_options_t](#libpostal_address_parser_options_t)
+* [libpostal_address_parser_response_t](#libpostal_address_parser_response_t)
+* [libpostal_near_dupe_hash_options_t](#libpostal_near_dupe_hash_options_t)
+* [libpostal_duplicate_options_t](#libpostal_duplicate_options_t)
+* [libpostal_fuzzy_duplicate_options_t](#libpostal_fuzzy_duplicate_options_t)
+* [libpostal_fuzzy_duplicate_status_t](#libpostal_fuzzy_duplicate_status_t)
+* [libpostal_token_t](#libpostal_token_t)
+* [libpostal_normalized_token_t](#libpostal_normalized_token_t)
+
+
+## Initialisers (The Setup)  
 Before LibPostals functions can be used, the library must be initialised.  LibPostal requires it's core to be initialised first followed by the modules you wish to use.
 
 
@@ -91,6 +149,7 @@ void libpostal_teardown_language_classifier(void);
 
 
 ## General  
+#ToDo: Write Description
 
 
 ### Detect Languages  
@@ -109,6 +168,7 @@ This function analyses the components and predicts the languages used.
 
 ## Address Expansion  
 Before using the Address Expansion, you must initialize the Language Classifier (see [Initialisers](#initialisers-the-setup)).
+#ToDo: Write Description
 
 
 ### Stucts  
@@ -305,7 +365,6 @@ typedef struct libpostal_duplicate_options {
 
 
 ### Enums  
-
 #### libpostal_duplicate_status_t  
 ```c
 typedef enum {
@@ -337,7 +396,6 @@ The languages can be feed from the [Detect Langauges](#detect-languages) functio
 
 
 ### Action  
-
 #### libpostal_is_toponym_duplicate  
 ```c
 libpostal_duplicate_status_t libpostal_is_toponym_duplicate(size_t num_components1, char **labels1, char **values1, size_t num_components2, char **labels2, char **values2, libpostal_duplicate_options_t options);
